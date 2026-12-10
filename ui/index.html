@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>DiskCleaner · 磁盘清理</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAKJklEQVR42n2XW4xd11nHf99aa+99bnPO3Gc8jm8zsWuPHdttYtdNCqREoaVcRNQWkYoK8dKX8oSEIDylCF544CEPlQoqRRWVuCjQFhQIQhVNC2lxSEjdJL5jz9gz9tyOz8y57NtaHw9n4hildEl7a2lrL32X//d9+i3hgTVz8nOKCF4DRVkQW0OwlthavHpCVmJzj0rAACiUZRcfSpKohRoDKGIETEAEwAIRYBARVITVC1+Td23e30wuPqsANoowSYKKYIPifUCN4qIYsPg0haKAEEAE0ZwiHWCdQ6wBEyMoQw8FRUAciEGMQcSiKqy+8WW578DE0WfVmAgbOYx1YAQvjmAcxjmMerQsSOIKHsUXJZoXoAUCqC/QoouxMbgYMRYkAgERUBVQEBUCgDFEccLSq38iMnP682qsQbAowwOlCHUJzLmSrjesk5DZhJHIYoxQBAh5hhYlGgDxUPSAEnFVEIvDEICAJaB472k0WlRHRzFJlahSxdkaTjTGq8c4gzUWxVHXgt8/OOD4bMx2rtzs9Pnu3T7f6Y6R18cYqVkyk4EdShHKkiAVgub3Uy6VGnGlhjEWF1mKEGg0RrGVOopgxaJY3Ch7yX3OIPQIFQVXpa49Ts/ViesRNSIOTAtPHSp5e3XAC9c878g8zbEpevfuUnY7RC6h1pjGVGvYSoIzESJDOY0RNARKX5LENTAGFyfD7yhy6tyX1ZmYUpROvo7aPn0Hzx3o8+snqtwrHBbFIzRiIe90+IPXtnmxu5fZyWkSG+EqdaRSxVrDsDkUDyQuwZoExdDfXKNSa5G0RvHeE0UCAnZm76eeVwSPwZoYvFDkPa7sZDw9Ba2RKj4ojSSmk+VUmk20ex3662zVDhNcE2ME8Z4yLwh5Tig9qgHFYE0Caz3qmxls9xigNMZHAcGIxR6c//Tz1sV4nyMBIlejIpbbaYrkKU/uixBb4c1by/z59/+DR6Zn2D8yyrmzj3D0I/Pk2zdY2SgJIcE5i6qSFwVFliIOzEDZpzmT5yYhRGz8zzJmfIQ4sqBgxCVYG1GvNomTOuJikniSucYhvp3t59JaTmyV2DmePXMGOXsG+flP0F5Y4OzZRSbtdX7vs/P4rI0YiBJHXK2QVGtYYzH9jKm5CtEvH8CdHiEpCvpb9xBnCVJiSjEUBnIRiCOMEUrvcerYTGO+cdsS8pTFmRlaY+OMnPogS4OUheNH2Lhzh8//1nP84scf4+mPTLLSV/oSocZgo5jE1dB+gU5FaDWhNtskiiLy/gAkIniHSZII52KsdcMW2h2OEoR6SPi3e3VutXMIJdIfIHnKyy+/THtjk5mJFv3+DlFzjJ/+wAg/Z5c4Gu4S8j54pcw9EoRakhCX4GKHGiVPM4pCyQvFBA0YqzgXcHZo3uy+ElFW+wXn1zx+0GX5xk22/vM1vvhHf8ihAwuMjU2zfu0qb3/v35lfucQfH1thT3YZcTWKErJ8QOk960sDfAGmKBELXoUQFJWAM86CCKolESBRRCYgkoP3OBFeXTM8sxDxw6UbLP/l18mt5dCTT9Hd2mTkwpvUi5Tr62t8cXOBq7UPMeh1OZVfYNVM0daE1YvbLKz36d7p0huk2KkmXksMIE995p81LwvK0hNKT14KxgZC3sWXKdv5KnOjBX92JkKc8qWv/gUNFzG7eIxarUot99xeXeHK5Yu8dvg3cAef4Gfsf/OFQ4HfvTjHBb+XseU+k/N1BuWAi29fY/rRk8S1KkiMK1Eiq2SZMlO7xUONa7y1/gg7JqYc5LQe9uz5+AHuXL7B6ZFRPvtrv8pbf/UP7H/jJpkGJpIG2tukW63yKfcDTs5aPjw3jslTqsYSjR1Ck21WV9Zpb3dI9j1MHI3g05RisIUzzuFDQlr2eeLwBj/7oSq//dUBaZEwta/DoS98mPlQI75xl4EvmekH5ibmESOIMdigNM8tcmJhjulGE6OBncLTCjDmbjOSv0K9NUZbuszuTalWczw7DLIOE40CVxQ52nmJcd/mdLfD1Cspz/h3eDHN2P/R01CpcHmzw2ORxYlhe7ODzTJsNYHgKYqc+uwE8UiTbJAOOUIEbxPm1l7iYb9NK6qhNgKn+E7OSKPFve4OE3N7cc5FlOkPaay/weFfeJqJc2c58s3XOfLtJbqNp9C7PZwNmMhBWRK16hAUIwJlQJyFWoWiKIbAMQQlMlE+Vj3BoxsezcEZh7ERQUC6gX7a4/ZWD6diCKHFQMdZrhwmyxq04/347CYjc9PYE/OQd2m8eRlfetxD02QLs/ilDcQo7uQCtlEn5AW7DAaqWGspfMbGnU1ILBoCCgRAfUCAtBzgrDHs9O/x2PFp7o19mq2NPeSNSxTJK6xfuY0vxjg2HTHd61MmFVSh8vgJisUdjLXYZo1QlO8Zvw97hvp4hbXeJtVQx4Z3aQh2QkrDVWiYGNfduYtKRiv2VOmjtQm6IyOsDXbYo+v04w1OXMwYU6Erw+hUIRprokHRwr/PuABlGWjtn0LikvVeG4dDBKwKOQHEEzRg4kodqBBEqNVHWVtbZmOnzZ75Y9x6/b9YdAWPX71OWU1AdVdjRbPhoHpf5Ay5LpSe+miT+aOz3Cy2uWUzlqXPdZuyZFIus8N1O8CIrVBJhJXONm9deoOQbzE7NUZSr7J94Tqf+MENphsV+poPSXgXLrU/QEJ4EKx35VdCCBgRBr7g6JljVJuOtbBNW1K2tM9mSLmVtrmdtnG9bpvEOW50P8CVv3kBF+ccP7yH22u3+MzkAY6S0AkBq4C1EPS9oEWHjz4YvCC7P5Slpz4xztOPn+CFl76DTWoEDWRZzhOnH+XIzEO4EAyDYgSZ+hwy0aLo/C09SZmrFDyzeJy0VoOdHSQE1O0Clwg6rKcHbb8vE4LQTws+ePIUn3xnlR8tbRBbR2vvKJ98/Ek6tzewe+L6841oibB1h8GdiyRcZ2l5jXNxk4+dOkIv91gVtCyQKAZVMAZJBxBHIPbHOnA/Ewomitkz0eSKucvGeI+DBw8yU5mivbGJq2+eJyoF3TlPNChIIkN7q2Bu7yQaRWieI8aA/z/hIRq4jw//Xxp2HUnzgsnZFo2Nc5xfuUot8/yUq2CMwe3ddxhnHNF0DAFK+mjocDkuCblBMITh9WZYdCLDq9e7Dac/wfoDbRkwnB2b4e9XNngnhTv3SpwvMX99/hvSarVoVhs063VGkzkWz8wy/TvKv7aXaGhCFFlUQHcd0KAoussR+hMlCKqA4lyFKenT3FmibDT4u03Dr3zrT8UAfOlfviK9fo/+oMfKyh3qx9d57KMZd3/pKt/0l2j3SywO9btpVx3q+0DFP7iMCFmecfHWDfKyoGoc69rhxZuvM1jbwV79EV/7x+dkdzAO11e+93WZmJ5h34GDTDzkSDXl8JkB7jdv8q2Dr/NqtISR8F7arUF/3BACgipRHDPeHGU53+Gl7Wv8UycQnhxB4pjvvv39+wf/F2Q72bMxHifNAAAAAElFTkSuQmCC">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">DiskCleaner</span>
+      <span class="brand-sub">磁盘清理</span>
+    </div>
+
+    <div class="vol-block">
+      <select id="volumeSelect" class="select volume-select" aria-label="选择磁盘"></select>
+      <div class="vol-meter">
+        <div class="vol-bar" role="img" aria-label="磁盘已用比例">
+          <div class="vol-bar-fill" id="volumeBar"></div>
+        </div>
+        <div class="vol-meta">
+          <span id="volumeMeta" class="mono">—</span>
+          <span id="volumePct" class="mono vol-pct">—</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="scanBtn" type="button">扫描</button>
+
+    <div class="mode-block">
+      <span class="mode-label">模式</span>
+      <span class="mode-chip" id="modeChip">浏览磁盘</span>
+      <button class="btn btn-mini btn-ghost mode-switch" id="modeSwitchBtn" type="button" disabled>清理建议</button>
+    </div>
+
+    <button class="btn btn-mini btn-ghost move-entry" id="moveBtn" type="button" disabled title="把 C 盘的个人文件搬到其他盘">搬到其他盘</button>
+
+    <div class="scan-live" id="scanLive" hidden>
+      <span class="phase-chip" id="scanPhase">MFT 直读</span>
+      <span class="scan-metric"><span class="k">用时</span><span class="v mono" id="scanElapsed">0.0 秒</span></span>
+      <span class="scan-metric"><span class="k">节点</span><span class="v mono" id="scanNodes">0</span></span>
+      <span class="scan-path" id="scanPathWrap"><span class="scan-path-inner" id="scanPath"></span></span>
+      <button class="btn btn-mini" id="scanCancelBtn" type="button">取消</button>
+    </div>
+
+    <div class="top-right">
+      <div class="elevation-banner" id="elevationBanner" hidden>
+        <span class="elevation-text">当前以普通权限运行，部分系统目录无法清理</span>
+        <button class="btn btn-mini elevation-btn" id="elevateBtn" type="button">以管理员身份重启</button>
+      </div>
+      <span class="unreadable-chip" id="unreadableChip" hidden>无法读取 <span class="mono" id="unreadableCount">0</span> 处
+        <span class="info-dot" tabindex="0" aria-label="无法读取说明">i</span>
+        <span class="info-tip">无法访问的目录会被跳过，但仍计入统计，不影响清理计划。</span>
+      </span>
+      <span class="scan-summary" id="scanSummary" hidden></span>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section class="col col-left">
+      <div class="pane-head pane-head-left">
+        <span class="pane-title">目录树</span>
+        <span class="pane-sub" id="listMeta">尚未扫描</span>
+      </div>
+      <div class="crumb-bar">
+        <div class="breadcrumb" id="breadcrumb"></div>
+      </div>
+      <div class="list-tools">
+        <input class="input" id="filterInput" type="search" placeholder="筛选名称" autocomplete="off" spellcheck="false" aria-label="按名称筛选">
+        <select class="select" id="sortSelect" aria-label="排序方式">
+          <option value="size">大小</option>
+          <option value="name">名称</option>
+          <option value="mtime">修改时间</option>
+          <option value="files">文件数</option>
+        </select>
+      </div>
+      <div class="list-wrap">
+        <div class="virtual-scroll" id="childrenScroll" tabindex="0" role="listbox" aria-label="目录内容">
+          <div class="vs-spacer" id="childrenSpacer"><div class="vs-rows" id="childrenRows"></div></div>
+        </div>
+        <div class="empty-state" id="listEmpty">
+          <div class="empty-title">尚未扫描</div>
+          <div class="empty-sub">选择磁盘后点击「扫描」</div>
+        </div>
+      </div>
+      <div class="list-foot">
+        <span class="list-hint">↑↓ 选择 · Enter 进入 · ← 上级</span>
+        <span class="list-loaded mono" id="listLoaded"></span>
+      </div>
+    </section>
+
+    <section class="col col-center">
+      <div class="pane-head">
+        <span class="pane-title">树图</span>
+        <span class="pane-sub" id="treemapMeta">—</span>
+        <span class="legend">
+          <span class="legend-item"><i class="sw sw-safe"></i>安全</span>
+          <span class="legend-item"><i class="sw sw-optional"></i>可选</span>
+          <span class="legend-item"><i class="sw sw-forbidden"></i>禁止</span>
+          <span class="legend-item"><i class="sw sw-other"></i>其他</span>
+        </span>
+      </div>
+      <div class="treemap-wrap" id="treemapWrap">
+        <canvas id="treemapCanvas"></canvas>
+        <div class="empty-state" id="treemapEmpty">
+          <div class="empty-title">尚未扫描</div>
+          <div class="empty-sub">扫描后在此查看空间分布</div>
+        </div>
+        <div class="treemap-hint" id="treemapHint" hidden>悬停查看详情 · 点击目录进入下一层</div>
+      </div>
+    </section>
+
+    <section class="col col-right">
+      <div class="pane-head">
+        <span class="pane-title">详情</span>
+        <span class="pane-sub" id="detailMeta"></span>
+      </div>
+      <div class="detail-body" id="detailBody">
+        <div class="empty-state empty-static">
+          <div class="empty-title">未选择节点</div>
+          <div class="empty-sub">在左侧列表或树图中选择一个节点</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="checkup-view" id="checkupView" hidden>
+      <div class="checkup-scroll" id="checkupScroll">
+        <div class="checkup-inner" id="checkupContent"></div>
+      </div>
+      <footer class="checkup-foot" id="checkupFoot" hidden></footer>
+    </section>
+
+    <section class="move-view" id="moveView" hidden>
+      <div class="move-scroll" id="moveScroll">
+        <div class="move-inner" id="moveContent"></div>
+      </div>
+      <footer class="move-foot" id="moveFoot" hidden></footer>
+    </section>
+
+  </main>
+
+  <footer class="actionbar">
+    <div class="sel-summary">
+      <span class="k">清理清单</span>
+      <span class="v" id="selInfo">未选择清理项</span>
+    </div>
+    <div class="action-buttons">
+      <button class="btn btn-ghost" id="suggestBtn" type="button">建议清理</button>
+      <button class="btn btn-accent" id="planBtn" type="button" disabled>生成清理计划</button>
+    </div>
+  </footer>
+
+</div>
+
+<div class="modal-root" id="modalRoot" hidden></div>
+<div class="elevation-overlay" id="elevateOverlay" hidden>
+  <div class="elevation-card" id="elevationCard" role="status" aria-live="polite">
+    <div class="elevation-spinner" id="elevationSpinner" aria-hidden="true"></div>
+    <div class="elevation-title" id="elevationTitle">正在切换到管理员权限…</div>
+    <div class="elevation-body" id="elevationBody">窗口会自动刷新，无需关闭。如果系统弹出授权提示，请点「是」。</div>
+    <button class="btn btn-accent elevation-refresh" id="elevationRefreshBtn" type="button" hidden>刷新页面</button>
+  </div>
+</div>
+<div class="toast-stack" id="toasts" aria-live="polite"></div>
+<div class="hover-tip" id="hoverTip" hidden></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

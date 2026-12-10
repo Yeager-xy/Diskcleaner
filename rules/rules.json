@@ -1,0 +1,509 @@
+{
+  "_comment": "规则按顺序应用，先到先得：safe/optional 先占，forbidden 只是兜底分类。新增规则请插在对应 tier 段内，不要打乱 safe -> optional -> forbidden 的顺序。",
+  "version": 1,
+  "rules": [
+    {
+      "id": "temp.user",
+      "tier": "safe",
+      "label": "用户临时文件",
+      "paths": ["%TEMP%", "%LOCALAPPDATA%\\Temp"],
+      "search": "walk.all",
+      "exclude": [],
+      "requiresAdmin": false,
+      "regen": "程序运行时会自动重建",
+      "warn": "正在被占用的文件会自动跳过",
+      "reason": "临时文件不承载任何持久数据，删掉只会让下一次运行稍慢",
+      "estimate": "0.5-20 GB"
+    },
+    {
+      "id": "temp.windows",
+      "tier": "safe",
+      "label": "系统临时文件",
+      "paths": ["%SYSTEMROOT%\\Temp"],
+      "search": "walk.all",
+      "requiresAdmin": true,
+      "regen": "系统运行时会自动重建",
+      "warn": "需要管理员权限，占用中的文件会跳过",
+      "reason": "系统级的临时暂存目录",
+      "estimate": "0.1-5 GB"
+    },
+    {
+      "id": "wu.download",
+      "tier": "safe",
+      "label": "Windows 更新下载缓存",
+      "paths": ["%SYSTEMROOT%\\SoftwareDistribution\\Download"],
+      "search": "walk.all",
+      "requiresAdmin": true,
+      "regen": "下次检查更新时重新下载",
+      "warn": "删除后可能需要重新下载已下载的更新包",
+      "reason": "更新安装完成后这些安装包已经没用了",
+      "estimate": "0.2-10 GB"
+    },
+    {
+      "id": "do.cache",
+      "tier": "safe",
+      "label": "传递优化缓存",
+      "paths": ["%SYSTEMROOT%\\ServiceProfiles\\NetworkService\\AppData\\Local\\Microsoft\\Windows\\DeliveryOptimization\\Cache"],
+      "search": "walk.all",
+      "requiresAdmin": true,
+      "regen": "下载更新时从对等端或 CDN 重新获取",
+      "reason": "供其他机器下载更新的对等缓存，删掉不影响本机",
+      "estimate": "1-20 GB"
+    },
+    {
+      "id": "thumbcache",
+      "tier": "safe",
+      "label": "缩略图缓存",
+      "paths": ["%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer\\thumbcache_*.db"],
+      "search": "file",
+      "requiresAdmin": false,
+      "regen": "资源管理器重新生成，首次浏览文件夹会稍慢",
+      "warn": "资源管理器正占用时删除会失败，属正常",
+      "reason": "纯缓存，重建无损失",
+      "estimate": "50 MB-1 GB"
+    },
+    {
+      "id": "iconcache",
+      "tier": "safe",
+      "label": "图标缓存",
+      "paths": ["%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer\\iconcache_*.db"],
+      "search": "file",
+      "requiresAdmin": false,
+      "regen": "资源管理器重新生成",
+      "reason": "纯缓存，重建无损失",
+      "estimate": "10-200 MB"
+    },
+    {
+      "id": "wer.user",
+      "tier": "safe",
+      "label": "错误报告队列",
+      "paths": [
+        "%LOCALAPPDATA%\\Microsoft\\Windows\\WER\\ReportQueue",
+        "%LOCALAPPDATA%\\Microsoft\\Windows\\WER\\ReportArchive"
+      ],
+      "search": "walk.all",
+      "requiresAdmin": false,
+      "regen": "下次程序崩溃时重新生成",
+      "reason": "崩溃转储的暂存，除非在排查崩溃否则没用",
+      "estimate": "10 MB-2 GB"
+    },
+    {
+      "id": "wer.machine",
+      "tier": "safe",
+      "label": "系统错误报告",
+      "paths": [
+        "%PROGRAMDATA%\\Microsoft\\Windows\\WER\\ReportQueue",
+        "%PROGRAMDATA%\\Microsoft\\Windows\\WER\\ReportArchive"
+      ],
+      "search": "walk.all",
+      "requiresAdmin": true,
+      "regen": "系统崩溃时重新生成",
+      "warn": "如果你正在排查蓝屏，请先保留",
+      "reason": "系统级崩溃报告归档",
+      "estimate": "10 MB-2 GB"
+    },
+    {
+      "id": "minidump",
+      "tier": "safe",
+      "label": "内核小转储",
+      "paths": ["%SYSTEMROOT%\\Minidump"],
+      "search": "walk.all",
+      "requiresAdmin": true,
+      "regen": "下次蓝屏时生成",
+      "warn": "正在排查蓝屏时请保留",
+      "reason": "蓝屏转储文件，单个可达数百 MB",
+      "estimate": "0-2 GB"
+    },
+    {
+      "id": "memory.dmp",
+      "tier": "safe",
+      "label": "完整内存转储",
+      "paths": ["%SYSTEMROOT%\\MEMORY.DMP"],
+      "search": "file",
+      "requiresAdmin": true,
+      "regen": "下次蓝屏时生成",
+      "warn": "正在排查蓝屏时请保留",
+      "reason": "整机内存转储，通常等于物理内存大小",
+      "estimate": "0-32 GB"
+    },
+    {
+      "id": "delivery.logs",
+      "tier": "safe",
+      "label": "组件安装日志",
+      "paths": ["%SYSTEMROOT%\\Logs\\CBS"],
+      "search": "walk.files",
+      "requiresAdmin": true,
+      "regen": "系统更新时重新生成",
+      "reason": "组件安装日志，只在排查更新失败时需要",
+      "estimate": "10 MB-1 GB"
+    },
+    {
+      "id": "browser.chrome",
+      "tier": "safe",
+      "label": "Chrome 缓存",
+      "paths": [
+        "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Cache",
+        "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Code Cache",
+        "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\GPUCache"
+      ],
+      "search": "walk.all",
+      "requiresAdmin": false,
+      "regen": "浏览网页时重新缓存",
+      "warn": "浏览器运行时部分文件会跳过；不会删除密码与登录状态",
+      "reason": "网页资源缓存，不含账号数据",
+      "estimate": "0.2-5 GB"
+    },
+    {
+      "id": "browser.edge",
+      "tier": "safe",
+      "label": "Edge 缓存",
+      "paths": [
+        "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Cache",
+        "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Code Cache",
+        "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\GPUCache"
+      ],
+      "search": "walk.all",
+      "requiresAdmin": false,
+      "regen": "浏览网页时重新缓存",
+      "reason": "网页资源缓存，不含账号数据",
+      "estimate": "0.2-5 GB"
+    },
+    {
+      "id": "browser.firefox",
+      "tier": "safe",
+      "label": "Firefox 缓存",
+      "paths": ["%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles\\*\\cache2"],
+      "search": "walk.all",
+      "requiresAdmin": false,
+      "regen": "浏览网页时重新缓存",
+      "reason": "网页资源缓存，不含账号数据",
+      "estimate": "0.2-3 GB"
+    },
+    {
+      "id": "office.filecache",
+      "tier": "safe",
+      "label": "Office 文档缓存",
+      "paths": ["%LOCALAPPDATA%\\Microsoft\\Office\\16.0\\OfficeFileCache"],
+      "search": "walk.all",
+      "requiresAdmin": false,
+      "regen": "打开云端文档时重新下载",
+      "warn": "Office 正在运行时可能跳过部分文件",
+      "reason": "云端文档的本地副本",
+      "estimate": "0.1-5 GB"
+    },
+    {
+      "id": "app.teams",
+      "tier": "safe",
+      "label": "Teams 缓存",
+      "paths": [
+        "%APPDATA%\\Microsoft\\Teams\\Cache",
+        "%APPDATA%\\Microsoft\\Teams\\Code Cache",
+        "%APPDATA%\\Microsoft\\Teams\\GPUCache"
+      ],
+      "search": "walk.all",
+      "requiresAdmin": false,
+      "regen": "启动时重新缓存",
+      "warn": "应用运行时删除会失败",
+      "reason": "Electron 应用的网页缓存",
+      "estimate": "0.5-10 GB"
+    },
+    {
+      "id": "app.slack",
+      "tier": "safe",
+      "label": "Slack 缓存",
+      "paths": ["%APPDATA%\\Slack\\Cache", "%APPDATA%\\Slack\\Code Cache", "%APPDATA%\\Slack\\GPUCache"],
+      "search": "walk.all",
+      "requiresAdmin": false,
+      "regen": "启动时重新缓存",
+      "reason": "Electron 应用的网页缓存",
+      "estimate": "0.5-10 GB"
+    },
+    {
+      "id": "app.discord",
+      "tier": "safe",
+      "label": "Discord 缓存",
+      "paths": ["%APPDATA%\\discord\\Cache", "%APPDATA%\\discord\\Code Cache", "%APPDATA%\\discord\\GPUCache"],
+      "search": "walk.all",
+      "requiresAdmin": false,
+      "regen": "启动时重新缓存",
+      "reason": "Electron 应用的网页缓存",
+      "estimate": "0.2-5 GB"
+    },
+    {
+      "id": "dev.npm",
+      "tier": "safe",
+      "label": "npm 包缓存",
+      "paths": ["%LOCALAPPDATA%\\npm-cache"],
+      "search": "walk.all",
+      "requiresAdmin": false,
+      "regen": "下次 npm install 时重新下载",
+      "reason": "包管理器的下载缓存，删掉只影响下次安装速度",
+      "estimate": "1-20 GB"
+    },
+    {
+      "id": "dev.pnpm",
+      "tier": "safe",
+      "label": "pnpm 存储",
+      "paths": ["%LOCALAPPDATA%\\pnpm\\store"],
+      "search": "walk.all",
+      "requiresAdmin": false,
+      "regen": "下次安装时重新下载",
+      "warn": "若已有项目依赖此存储，重新安装会比较慢",
+      "reason": "内容寻址的包存储",
+      "estimate": "1-30 GB"
+    },
+    {
+      "id": "dev.yarn",
+      "tier": "safe",
+      "label": "Yarn 缓存",
+      "paths": ["%LOCALAPPDATA%\\Yarn\\Cache"],
+      "search": "walk.all",
+      "requiresAdmin": false,
+      "regen": "下次安装时重新下载",
+      "reason": "包管理器的下载缓存",
+      "estimate": "0.5-10 GB"
+    },
+    {
+      "id": "dev.pip",
+      "tier": "safe",
+      "label": "pip 缓存",
+      "paths": ["%LOCALAPPDATA%\\pip\\Cache"],
+      "search": "walk.all",
+      "requiresAdmin": false,
+      "regen": "下次 pip install 时重新下载",
+      "reason": "wheel 与源码包的下载缓存",
+      "estimate": "0.2-15 GB"
+    },
+    {
+      "id": "dev.conda",
+      "tier": "optional",
+      "label": "conda 包缓存",
+      "paths": ["%USERPROFILE%\\.conda\\pkgs", "%LOCALAPPDATA%\\conda\\conda\\pkgs"],
+      "search": "walk.all",
+      "requiresAdmin": false,
+      "regen": "下次创建环境时重新下载",
+      "reason": "conda 已解压的包缓存；建议优先用 conda clean --all",
+      "estimate": "1-30 GB"
+    },
+    {
+      "id": "dev.nuget",
+      "tier": "safe",
+      "label": "NuGet 包缓存",
+      "paths": ["%USERPROFILE%\\.nuget\\packages"],
+      "search": "walk.all",
+      "requiresAdmin": false,
+      "regen": "下次还原时重新下载",
+      "reason": "NuGet 全局包缓存",
+      "estimate": "0.5-20 GB"
+    },
+    {
+      "id": "dev.cargo",
+      "tier": "safe",
+      "label": "Cargo 注册表缓存",
+      "paths": ["%USERPROFILE%\\.cargo\\registry"],
+      "search": "walk.all",
+      "requiresAdmin": false,
+      "regen": "下次构建时重新下载",
+      "reason": "Rust crate 的下载缓存",
+      "estimate": "0.5-20 GB"
+    },
+    {
+      "id": "dev.gradle",
+      "tier": "safe",
+      "label": "Gradle 缓存",
+      "paths": ["%USERPROFILE%\\.gradle\\caches"],
+      "search": "walk.all",
+      "requiresAdmin": false,
+      "regen": "下次构建时重新下载",
+      "reason": "Gradle 依赖与构建缓存",
+      "estimate": "0.5-20 GB"
+    },
+    {
+      "id": "dev.maven",
+      "tier": "safe",
+      "label": "Maven 本地仓库",
+      "paths": ["%USERPROFILE%\\.m2\\repository"],
+      "search": "walk.all",
+      "requiresAdmin": false,
+      "regen": "下次构建时重新下载",
+      "reason": "Maven 依赖缓存",
+      "estimate": "0.5-20 GB"
+    },
+    {
+      "id": "dev.vscode",
+      "tier": "safe",
+      "label": "VS Code 缓存",
+      "paths": [
+        "%APPDATA%\\Code\\Cache",
+        "%APPDATA%\\Code\\CachedData",
+        "%APPDATA%\\Code\\GPUCache"
+      ],
+      "search": "walk.all",
+      "requiresAdmin": false,
+      "regen": "启动时重新生成",
+      "reason": "编辑器的渲染缓存，不影响配置与插件",
+      "estimate": "0.1-3 GB"
+    },
+    {
+      "id": "store.appcache",
+      "tier": "safe",
+      "label": "应用商店应用缓存",
+      "paths": ["%LOCALAPPDATA%\\Packages\\*\\LocalCache", "%LOCALAPPDATA%\\Packages\\*\\TempState"],
+      "search": "walk.all",
+      "requiresAdmin": false,
+      "regen": "应用启动时重新生成",
+      "warn": "正在运行的应用会跳过其缓存",
+      "reason": "UWP 应用各自的本地缓存",
+      "estimate": "0.5-20 GB"
+    },
+    {
+      "id": "logs.crash",
+      "tier": "safe",
+      "label": "应用崩溃日志",
+      "paths": ["%LOCALAPPDATA%\\CrashDumps", "%LOCALAPPDATA%\\Crashpad"],
+      "search": "walk.files",
+      "requiresAdmin": false,
+      "regen": "程序崩溃时生成",
+      "reason": "应用级崩溃转储",
+      "estimate": "10 MB-5 GB"
+    },
+    {
+      "id": "user.downloads",
+      "tier": "optional",
+      "label": "下载文件夹",
+      "paths": ["%USERPROFILE%\\Downloads"],
+      "search": "walk.files",
+      "requiresAdmin": false,
+      "regen": "不会重建，删了就没有了",
+      "warn": "这里是你自己的文件，程序不会自动勾选；请逐项确认",
+      "reason": "下载目录常堆积旧安装包与大文件，但也是你自己的资料",
+      "estimate": "取决于你"
+    },
+    {
+      "id": "sys.windows.old",
+      "tier": "optional",
+      "label": "旧版 Windows",
+      "paths": ["%SystemDrive%\\Windows.old"],
+      "search": "walk.top",
+      "requiresAdmin": true,
+      "regen": "不会再生成",
+      "warn": "删除后无法回退到升级前的系统版本；系统通常 10 天后自动清理",
+      "reason": "系统升级留下的完整旧系统副本",
+      "estimate": "10-30 GB"
+    },
+    {
+      "id": "search.edb",
+      "tier": "optional",
+      "label": "搜索索引数据库",
+      "paths": ["%PROGRAMDATA%\\Microsoft\\Search\\Data\\Applications\\Windows"],
+      "search": "walk.files",
+      "requiresAdmin": true,
+      "regen": "索引服务会重建，期间搜索结果不全",
+      "warn": "建议用「索引选项 → 高级 → 重建」而不是直接删除",
+      "reason": "Windows 搜索索引，体积经常失控",
+      "estimate": "1-30 GB"
+    },
+    {
+      "id": "fontcache",
+      "tier": "optional",
+      "label": "字体缓存",
+      "paths": ["%SYSTEMROOT%\\ServiceProfiles\\LocalService\\AppData\\Local\\FontCache"],
+      "search": "walk.files",
+      "requiresAdmin": true,
+      "regen": "重建，期间字体渲染略慢",
+      "warn": "需要先停止 FontCache 服务才能删除",
+      "reason": "字体渲染缓存",
+      "estimate": "100 MB-1 GB"
+    },
+    {
+      "id": "defender.quarantine",
+      "tier": "optional",
+      "label": "Defender 隔离区",
+      "paths": ["%PROGRAMDATA%\\Microsoft\\Windows Defender\\Quarantine"],
+      "search": "walk.files",
+      "requiresAdmin": true,
+      "regen": "下次检出威胁时生成",
+      "warn": "直接删除不受官方支持，建议用 Windows 安全中心管理",
+      "reason": "被隔离的威胁样本",
+      "estimate": "10 MB-2 GB"
+    },
+    {
+      "id": "onedrive.local",
+      "tier": "optional",
+      "label": "OneDrive 本地副本",
+      "paths": ["%USERPROFILE%\\OneDrive"],
+      "search": "walk.files",
+      "requiresAdmin": false,
+      "regen": "云端仍在，需要时重新下载",
+      "warn": "请用资源管理器的「释放空间」脱机化，不要直接删除：未同步的文件会真的丢失",
+      "reason": "云盘在本地的副本",
+      "estimate": "取决于你"
+    },
+    {
+      "id": "sys.windows",
+      "tier": "forbidden",
+      "label": "Windows 系统目录",
+      "paths": ["%SYSTEMROOT%"],
+      "search": "walk.top",
+      "requiresAdmin": true,
+      "regen": "不会重建",
+      "reason": "系统核心，删除会导致无法启动",
+      "estimate": "-"
+    },
+    {
+      "id": "sys.programfiles",
+      "tier": "forbidden",
+      "label": "已安装程序",
+      "paths": ["%ProgramFiles%", "%ProgramFiles(x86)%"],
+      "search": "walk.top",
+      "requiresAdmin": true,
+      "regen": "需要重新安装",
+      "reason": "已安装应用的本体，删除会让程序无法运行且难以卸载",
+      "estimate": "-"
+    },
+    {
+      "id": "sys.programdata",
+      "tier": "forbidden",
+      "label": "程序公共数据",
+      "paths": ["%PROGRAMDATA%"],
+      "search": "walk.top",
+      "requiresAdmin": true,
+      "regen": "部分应用会重建",
+      "reason": "应用共享的配置与数据",
+      "estimate": "-"
+    },
+    {
+      "id": "sys.userprofile.appdata",
+      "tier": "forbidden",
+      "label": "用户应用数据",
+      "paths": ["%APPDATA%", "%LOCALAPPDATA%"],
+      "search": "walk.top",
+      "requiresAdmin": false,
+      "regen": "部分会重建",
+      "reason": "应用配置、登录状态与本地数据，删除会导致应用重置",
+      "estimate": "-"
+    },
+    {
+      "id": "sys.svi",
+      "tier": "forbidden",
+      "label": "系统卷信息",
+      "paths": ["%SystemDrive%\\System Volume Information"],
+      "search": "walk.top",
+      "requiresAdmin": true,
+      "regen": "不会重建",
+      "reason": "卷影副本与还原点元数据",
+      "estimate": "-"
+    },
+    {
+      "id": "sys.recovery",
+      "tier": "forbidden",
+      "label": "恢复分区目录",
+      "paths": ["%SystemDrive%\\Recovery"],
+      "search": "walk.top",
+      "requiresAdmin": true,
+      "regen": "不会重建",
+      "reason": "系统恢复环境",
+      "estimate": "-"
+    }
+  ]
+}

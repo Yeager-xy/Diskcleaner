@@ -1,0 +1,24 @@
+# 统一换行符，避免 Windows 与 Linux 之间的 diff 噪声
+* text=auto
+
+# Windows 专用构建脚本保持 CRLF
+*.ps1  text eol=crlf
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.iss  text eol=crlf
+*.isl  text eol=crlf
+*.cs   text eol=crlf
+
+# 文档与前端资源用 LF
+*.md   text eol=lf
+*.js   text eol=lf
+*.css  text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.py   text eol=lf
+
+# 二进制
+*.ico binary
+*.png binary
+*.exe binary
+*.b64 binary

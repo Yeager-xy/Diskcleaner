@@ -1,0 +1,18 @@
+# 构建产物
+bin/
+dist/
+
+# 图标流水线的中间产物（app.ico 是构建必需的，要提交）
+installer/favicon.b64
+installer/icon-preview.png
+
+# 编辑器与系统文件
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+desktop.ini
+
+# 本地测试残留
+*.log

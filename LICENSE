@@ -1,0 +1,36 @@
+MIT License
+
+Copyright (c) 2026 DiskCleaner contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+
+This software is free and open source. It is distributed at no charge.
+
+If you paid money for it, you were scammed: ask the seller for a refund and
+report them to the platform. This project does not authorise anyone to resell
+it, and paying for it grants you no rights beyond those in the MIT licence
+above.
+
+The application deletes files. It ships with tiering and multiple safety
+checks: cache files are rebuilt by the system, and personal files go to the
+Recycle Bin by default. Even so, keep a backup of anything important before
+running a cleanup, and do not use administrator rights to clean directories
+whose origin you do not know.
